@@ -1,0 +1,46 @@
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["**/node_modules", "**/__pycache__", "**/*.zip"]
+reportMissingImports=true
+reportMissingTypeStubs=false
+reportPrivateImportUsage=false
+venv="idp_venv"
+
+defineConstant = { DEBUG = true }
+
+[tool.vulture]
+min_confidence = 80
+
+[tool.isort]
+combine_as_imports=true
+line_length=160
+lines_between_sections=1
+multi_line_output=3
+skip=[".git", ".eggs", "idp_venv"]
+
+[tool.pylint.idp]
+disable=[
+    "invalid-name",
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "wrong-hanging-indentation-before-block",
+    "no-self-use",
+    "duplicate-code",
+    "too-many-instance-attributes",
+    "too-few-public-methods",
+    "too-many-public-methods",
+    "too-many-arguments",
+    "too-many-locals",
+]
+ignore=[]
+max-line-length=160
+notes=[]
+
+[tool.pylint.MASTER]
+load-plugins= "pylint_quotes"
+
+[tool.pylint.STRING_QUOTES]
+docstring-quote="double"
+string-quote="double-avoid-escape"
+triple-quote="double"
