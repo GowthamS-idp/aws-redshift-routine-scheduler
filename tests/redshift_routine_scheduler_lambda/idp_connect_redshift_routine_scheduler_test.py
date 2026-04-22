@@ -42,6 +42,10 @@ rs.call_procedure = MagicMock(return_value=True)
 
 class RedshiftRoutineSchedulerLambda(TestCase):
 
+    def setUp(self):
+        rs.call_procedure.reset_mock()
+        rs.call_procedure.return_value = True
+
     def test_main_triggers_all_routines_successfully(self):
         event = {
             'version': '0',
@@ -58,7 +62,6 @@ class RedshiftRoutineSchedulerLambda(TestCase):
         self.assertEqual(rs.call_procedure.call_count, 8)
 
     def test_main_handles_failed_procedure(self):
-        rs.call_procedure.reset_mock()
         rs.call_procedure.return_value = False
         event = {
             'version': '0',
@@ -73,8 +76,6 @@ class RedshiftRoutineSchedulerLambda(TestCase):
         }
         rs.main(event, context)
         self.assertEqual(rs.call_procedure.call_count, 8)
-        # Reset for other tests
-        rs.call_procedure.return_value = True
 
 
 if __name__ == '__main__':
